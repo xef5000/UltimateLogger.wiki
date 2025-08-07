@@ -37,20 +37,29 @@ Where:
 | `contains`   | String contains                    | `message\|contains\|keyword` |
 
 ## Multiple Conditions (AND Logic)
-To create multiple conditions with AND logic (where all conditions must be true), create multiple webhook entries with identical URLs but different conditions:
+To create multiple filter conditions with AND logic (where all conditions must be true), use the following format:
 
 ```yaml
 logs:
   webhooks:
     chat_admin_important:
       url: "https://discord.com/api/webhooks/1234567890/abcdefghijklmnopqrstuvwxyz"
-      condition: "player_name|=|admin;message|contains|important"
+      log_type: "player_chat"
+      conditions: "message|contains|important;player_name|=|admin"
 ```
 
-The condition above combines multiple filters using semicolons (;), requiring both conditions to be true:
+The condition string uses the following format:
 
-1. The player's name must equal "admin" AND
-2. The message must contain "important"
+* Each condition is separated by semicolons (;)
+* Each condition consists of three parts separated by pipe symbols (|):
+  * Field name (e.g., message)
+  * Comparator (e.g., contains)
+  * Value to compare against (e.g., important)
+
+All conditions must be true for the webhook to trigger. In the example above:
+
+1. The message must contain "important" AND
+2. The player's name must equal "admin"
 
 ## Special Characters
 Special characters in your condition values are automatically escaped:
