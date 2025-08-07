@@ -45,7 +45,7 @@ logs:
     chat_admin_important:
       url: "https://discord.com/api/webhooks/1234567890/abcdefghijklmnopqrstuvwxyz"
       log_type: "player_chat"
-      conditions: "message|contains|important;player_name|=|admin"
+      condition: "message|contains|important;player_name|=|admin"
 ```
 
 The condition string uses the following format:
@@ -69,6 +69,21 @@ Special characters in your condition values are automatically escaped:
 * Use `\;` to escape a semicolon
 For example: `message|contains|hello\;world` looks for "hello;world"
 
+## Stacking webhooks
+You can stack webhooks using this syntax:
+```yaml
+logs:
+  webhooks:
+    chat_all:
+      url: "https://discord.com/api/webhooks/1234567890/abcdefghijklmnopqrstuvwxyz-0"
+      log_type: "player_chat"
+    chat_admin_important:
+      url: "https://discord.com/api/webhooks/1234567890/abcdefghijklmnopqrstuvwxyz-1"
+      log_type: "player_chat"
+      condition: "message|contains|important;player_name|=|admin"
+```
+
+All player_chat will be sent to the first webhook, and player_chat matching the conditions of `chat_admin_important` will be sent to its webhook.
 
 ## Numeric Comparisons
 For operators like `>`, `<`, `>=`, `<=`, the system attempts to convert both the field value and the comparison value to numbers. If either conversion fails, the condition will not match.
