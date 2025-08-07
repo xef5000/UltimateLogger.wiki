@@ -36,22 +36,29 @@ Where:
 | `endswith`   | String ends with                   | `message\|endswith\|?`       |
 | `contains`   | String contains                    | `message\|contains\|keyword` |
 
-## Multiple Conditions
-Currently, the condition system doesn't directly support multiple conditions in a single webhook. However, you can create multiple webhooks pointing to the same Discord webhook URL, each with a different condition:
+Multiple Conditions (AND Logic)
+To create multiple conditions with AND logic (where all conditions must be true), create multiple webhook entries with identical URLs but different conditions:
 
 ```yaml
 logs:
   webhooks:
-    player_chat_admin:
+    chat_admin_important:
       url: "https://discord.com/api/webhooks/1234567890/abcdefghijklmnopqrstuvwxyz"
-      condition: "player_rank|=|admin"
-    player_chat_command:
-      url: "https://discord.com/api/webhooks/1234567890/abcdefghijklmnopqrstuvwxyz"
-      condition: "message|startswith|!"
+      condition: "player_name|=|admin;message|contains|important"
 ```
 
+The condition above combines multiple filters using semicolons (;), requiring both conditions to be true:
+
+1. The player's name must equal "admin" AND
+2. The message must contain "important"
+
 ## Special Characters
-If your field, operator, or value contains special characters like `|` or `;`, the system will automatically handle escaping them. However, for clarity in your configuration, consider using alternatives when possible.
+Special characters in your condition values are automatically escaped:
+
+* Use \\ to escape a backslash
+* Use \| to escape a pipe character
+* Use \; to escape a semicolon
+For example: `message|contains|hello\;world` looks for "hello;world"
 
 
 ## Numeric Comparisons
