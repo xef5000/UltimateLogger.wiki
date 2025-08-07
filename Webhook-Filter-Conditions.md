@@ -36,7 +36,7 @@ Where:
 | `endswith`   | String ends with                   | `message\|endswith\|?`       |
 | `contains`   | String contains                    | `message\|contains\|keyword` |
 
-Multiple Conditions (AND Logic)
+## Multiple Conditions (AND Logic)
 To create multiple conditions with AND logic (where all conditions must be true), create multiple webhook entries with identical URLs but different conditions:
 
 ```yaml
