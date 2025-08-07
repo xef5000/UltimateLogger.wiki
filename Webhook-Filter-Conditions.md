@@ -64,9 +64,9 @@ All conditions must be true for the webhook to trigger. In the example above:
 ## Special Characters
 Special characters in your condition values are automatically escaped:
 
-* Use \\ to escape a backslash
-* Use \| to escape a pipe character
-* Use \; to escape a semicolon
+* Use `\\` to escape a backslash
+* Use `\|` to escape a pipe character
+* Use `\;` to escape a semicolon
 For example: `message|contains|hello\;world` looks for "hello;world"
 
 
