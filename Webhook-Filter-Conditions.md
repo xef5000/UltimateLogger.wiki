@@ -36,8 +36,11 @@ Where:
 | `endswith`   | String ends with                   | `message\|endswith\|?`       |
 | `contains`   | String contains                    | `message\|contains\|keyword` |
 
-## Multiple Conditions (AND Logic)
-To create multiple filter conditions with AND logic (where all conditions must be true), use the following format:
+## Multiple Conditions
+To create filter conditions with both AND and OR logic, use the following format:
+
+### AND Logic (all conditions must be true)
+Use semicolons (;) to separate AND conditions:
 
 ```yaml
 logs:
@@ -48,18 +51,44 @@ logs:
       condition: "message|contains|important;player_name|=|admin"
 ```
 
-The condition string uses the following format:
+### OR Logic (at least one condition must be true)
+Use ampersands (&) to separate OR conditions:
 
-* Each condition is separated by semicolons (;)
-* Each condition consists of three parts separated by pipe symbols (|):
-  * Field name (e.g., message)
-  * Comparator (e.g., contains)
-  * Value to compare against (e.g., important)
+```yaml
+logs:
+  webhooks:
+    important_players:
+      url: "https://discord.com/api/webhooks/1234567890/abcdefghijklmnopqrstuvwxyz"
+      log_type: "player_chat"
+      condition: "player_name|=|Steve&player_name|=|Alex"
+```
 
-All conditions must be true for the webhook to trigger. In the example above:
+### Mixed AND/OR Logic
+You can combine AND and OR conditions:
+```yaml
+logs:
+  webhooks:
+    diamond_mining_vips:
+      url: "https://discord.com/api/webhooks/1234567890/abcdefghijklmnopqrstuvwxyz"
+      log_type: "block_break"
+      condition: "block_type|=|DIAMOND_ORE;player_name|=|Steve&player_name|=|Alex"
+```
 
-1. The message must contain "important" AND
-2. The player's name must equal "admin"
+This will trigger when block_type=DIAMOND_ORE AND (player_name=Steve OR player_name=Alex).
+1. The condition is first split by **AND **delimiters (`;`).
+2. Then, within each condition, it is split again by **OR **delimiters (`&`).
+3. This creates a priority of **OR **conditions
+
+### Condition Format
+Each condition consists of three parts separated by pipe symbols (|):
+* Field name (e.g., message)
+* Comparator (e.g., contains)
+* Value to compare against (e.g., important)
+
+### Operators
+`;` = AND operator (all conditions must be true)
+`&` = OR operator (at least one condition must be true)
+`|` = Field delimiter (field|comparator|value)
 
 ## Special Characters
 Special characters in your condition values are automatically escaped:
