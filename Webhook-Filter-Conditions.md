@@ -75,9 +75,9 @@ logs:
 ```
 
 This will trigger when block_type=DIAMOND_ORE AND (player_name=Steve OR player_name=Alex).
-1. The condition is first split by **AND **delimiters (`;`).
-2. Then, within each condition, it is split again by **OR **delimiters (`&`).
-3. This creates a priority of **OR **conditions
+1. The condition is first split by **AND** delimiters (`;`).
+2. Then, within each condition, it is split again by **OR** delimiters (`&`).
+3. This system prioritizes **OR** conditions
 
 ### Condition Format
 Each condition consists of three parts separated by pipe symbols (|):
